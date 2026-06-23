@@ -1,98 +1,127 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# ASSIGNMENT 18 | NEST.JS FIRST ASSIGNMENT
+Author: mohamed mahmoud abo al magd  
+Group: Node_C45_Mon&Thurs_9:00pm (Online)
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+---
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Project overview
+A modular NestJS application (TypeScript) built with Mongoose for MongoDB and focused on user and e-commerce related domains. The project uses Nest's modular design and validation pipeline and provides a starting point for building REST APIs with authentication, product, category, brand and order modules.
 
-## Description
+### Stack
+- Language(s): TypeScript
+- Framework / runtime: NestJS (v11)
+- Notable libraries:
+  - @nestjs/common, @nestjs/core, @nestjs/platform-express
+  - @nestjs/mongoose, mongoose (MongoDB integration)
+  - bcrypt (password hashing)
+  - class-validator / class-transformer (validation & DTOs)
+  - zod (schema validation / parsing)
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+---
 
-## Project setup
-
-```bash
-$ npm install
+## Repository layout
+Important top-level files and folders:
+```
+.env.development               # environment file (dev)
+.env.production                # environment file (prod)
+.gitignore
+package.json                   # scripts, deps, devDeps, jest config
+tsconfig.json
+tsconfig.build.json
+nest-cli.json
+src/
+  main.ts                      # application entry (sets ValidationPipe, reads PORT from config)
+  app.module.ts                # root Nest module (module wiring)
+  app.controller.ts            # example controller
+  app.service.ts               # example service
+  config/
+    config.ts                   # configuration exports (PORT is imported from here)
+    index.ts
+  model/
+    user.model.ts               # user Mongoose model
+    index.ts
+  common/                      # common decorators, pipes, interfaces, repositories, utils
+  modules/
+    authentication/            # authentication module (auth flows)
+    user/                      # user module
+    product/                   # product module
+    category/                  # category module
+    brand/                     # brand module
+    order/                     # order module
+test/                          # tests and e2e config
 ```
 
-## Compile and run the project
+How it fits together:
+- The application bootstrap is in src/main.ts which creates the Nest app, registers a global ValidationPipe, and starts the server on PORT from configuration.
+- AppModule composes domain modules (authentication, user, product, category, brand, order). Models (e.g., src/model/user.model.ts) provide Mongoose schemas used by module repositories/services.
+- Validation is enforced globally using Nest's ValidationPipe (stopAtFirstError, whitelist, forbidNonWhitelisted).
 
+---
+
+## Key features (inferred from structure & dependencies)
+- Modular NestJS architecture with separated domain modules (authentication, user, product, category, brand, order).
+- MongoDB persistence via Mongoose.
+- Input validation using class-validator / class-transformer and zod available for schema parsing/validation.
+- Password hashing support using bcrypt.
+- Ready-to-run scripts for development, production, and testing.
+
+---
+
+## Setup & run (shortest path)
+1. Install dependencies:
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm install
 ```
 
-## Run tests
+2. Development:
+```bash
+npm run start:dev
+# or
+npm run start
+```
 
+3. Production build + run:
+```bash
+npm run build
+npm run start:prod
+```
+
+4. Tests:
 ```bash
 # unit tests
-$ npm run test
+npm run test
 
 # e2e tests
-$ npm run test:e2e
+npm run test:e2e
 
-# test coverage
-$ npm run test:cov
+# coverage
+npm run test:cov
 ```
 
-## Deployment
+Scripts available (from package.json):
+- build: nest build
+- start, start:dev, start:prod
+- lint: eslint ... --fix
+- format: prettier --write "src/**/*.ts" "test/**/*.ts"
+- test, test:watch, test:cov, test:e2e
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+---
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## Configuration
+- The application reads configuration from src/config (src/config/config.ts is present) and main.ts imports a PORT constant from that config.
+- Environment files included at repo root: .env.development and .env.production — use them to keep environment-specific values outside source.
+- Ensure the config (or environment files) provide the port and any DB connection strings the app needs (the project depends on mongoose).
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+---
 
-## Resources
+## Notes for maintainers / next steps
+- Confirm and document required environment variables in src/config/config.ts (PORT and MongoDB connection string), and add an example .env.example if desired.
+- Add API documentation (e.g., Swagger/OpenAPI) if you intend to expose and document endpoints for consumers.
+- Add a short outline in README describing the main endpoints (controllers) and sample requests once controllers are stabilized.
+- Add CONTRIBUTING.md and a short development checklist for common tasks (run, test, lint, build).
 
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+---
 
 ## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+This project is currently marked as "UNLICENSED" in package.json.
